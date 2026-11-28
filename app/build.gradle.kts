@@ -72,7 +72,7 @@ configure<ApplicationExtension> {
 
     defaultConfig {
         applicationId = "com.github.damontecres.stashapp"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 36
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = gitTags.trim().lines().size
