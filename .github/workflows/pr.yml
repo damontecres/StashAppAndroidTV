@@ -47,7 +47,7 @@ jobs:
       - name: Tar build dirs
         run: |
           tar -czf build.tgz ./app/.
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         id: upload-build-dirs
         with:
           name: "${{ env.BUILD_DIRS_ARTIFACT }}"
