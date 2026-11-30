@@ -100,22 +100,31 @@ fun FilterHeader(
         modifier
             .fillMaxWidth(),
     ) {
-        Text(
-            modifier = Modifier.enableMarquee(true),
-            text =
-                item.name
-                    ?: stringResource(item.dataType.pluralStringId),
-            color = Color.LightGray,
-            style =
-                MaterialTheme.typography.displayMedium.copy(
-                    shadow =
-                        Shadow(
-                            color = Color.DarkGray,
-                            offset = Offset(5f, 2f),
-                            blurRadius = 2f,
-                        ),
-                ),
-            maxLines = 1,
+        MainPagerHeaderTitle(
+            item.name
+                ?: stringResource(item.dataType.pluralStringId),
         )
     }
+}
+
+@Composable
+fun MainPagerHeaderTitle(
+    title: String,
+    modifier: Modifier = Modifier,
+) {
+    Text(
+        modifier = modifier.enableMarquee(true),
+        text = title,
+        color = MaterialTheme.colorScheme.onBackground,
+        style =
+            MaterialTheme.typography.headlineLarge.copy(
+                shadow =
+                    Shadow(
+                        color = Color.DarkGray,
+                        offset = Offset(5f, 2f),
+                        blurRadius = 2f,
+                    ),
+            ),
+        maxLines = 1,
+    )
 }

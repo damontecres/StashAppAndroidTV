@@ -10,9 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -40,22 +37,9 @@ fun MainPageMarkerDetails(
     Column(
         modifier = modifier,
     ) {
-        // Title
-        Text(
-            modifier = Modifier.enableMarquee(true),
-            text = marker.title.takeIf { it.isNotNullOrBlank() } ?: marker.primary_tag.slimTagData.name,
-//                        color = MaterialTheme.colorScheme.onBackground,
-            color = MaterialTheme.colorScheme.onBackground,
-            style =
-                MaterialTheme.typography.displayMedium.copy(
-                    shadow =
-                        Shadow(
-                            color = Color.DarkGray,
-                            offset = Offset(5f, 2f),
-                            blurRadius = 2f,
-                        ),
-                ),
-            maxLines = 1,
+        MainPagerHeaderTitle(
+            marker.title.takeIf { it.isNotNullOrBlank() }
+                ?: marker.primary_tag.slimTagData.name,
         )
 
         Column(
