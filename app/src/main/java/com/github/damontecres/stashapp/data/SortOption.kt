@@ -358,6 +358,9 @@ sealed interface SortOption {
                 ScenesCount,
                 ScenesDuration,
                 TagCount,
+                SceneMarkersCount,
+                OCounter,
+                PerformerCount,
             )
 
         val TAG_SORT_OPTIONS =

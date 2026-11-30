@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -259,14 +260,14 @@ fun SeekBar(
                 interactionSource = interactionSource,
             )
         } else {
-            var seekProgress by remember { mutableFloatStateOf(progress) }
+            val sliderState = rememberSliderState(progress)
             Slider(
-                value = seekProgress,
+                state = sliderState,
                 onValueChange = {
-                    seekProgress = it
-                    onSeekProgress(seekProgress)
+                    sliderState.value = it
+                    onSeekProgress(it)
                 },
-                onValueChangeFinished = { onSeekProgress(seekProgress) },
+                onValueChangeFinished = { onSeekProgress(sliderState.value) },
                 interactionSource = interactionSource,
                 thumb = {
                     SliderDefaults.Thumb(
