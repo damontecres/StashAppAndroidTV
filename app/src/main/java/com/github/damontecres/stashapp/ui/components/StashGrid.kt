@@ -46,6 +46,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -55,6 +56,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.ProvideTextStyle
@@ -687,14 +689,20 @@ fun AlphabetButtons(
             key = { AlphabetSearchUtils.LETTERS[it] },
         ) { index ->
             Button(
-                modifier =
-                    Modifier.size(24.dp),
-                contentPadding = PaddingValues(2.dp),
+                modifier = Modifier.size(16.dp),
+                contentPadding = PaddingValues(0.dp),
                 onClick = {
                     letterClicked.invoke(AlphabetSearchUtils.LETTERS[index])
                 },
+                colors =
+                    ButtonDefaults.colors(
+                        containerColor = Color.Transparent,
+                    ),
             ) {
-                Text(text = AlphabetSearchUtils.LETTERS[index].toString())
+                Text(
+                    text = AlphabetSearchUtils.LETTERS[index].toString(),
+                    style = MaterialTheme.typography.bodySmall,
+                )
             }
         }
     }
