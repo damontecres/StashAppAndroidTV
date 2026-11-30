@@ -4,8 +4,6 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
@@ -26,13 +24,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Icon
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.github.damontecres.stashapp.R
 import com.github.damontecres.stashapp.playback.PlaybackMode
 import com.github.damontecres.stashapp.ui.PreviewTheme
-import com.github.damontecres.stashapp.ui.compat.Button
 import com.github.damontecres.stashapp.ui.components.EditButton
+import com.github.damontecres.stashapp.ui.components.ExpandableButton
 import com.github.damontecres.stashapp.ui.components.OCounterButton
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -128,24 +124,21 @@ fun PlayButtons(
 
         // More button
         item {
-            Button(
+            ExpandableButton(
                 onClick = moreOnClick,
                 onLongClick = {},
                 modifier =
                     Modifier
                         .onFocusChanged(buttonOnFocusChanged),
                 contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-            ) {
-                Icon(
-                    imageVector = Icons.Default.MoreVert,
-                    contentDescription = null,
-                )
-                Spacer(Modifier.size(8.dp))
-                Text(
-                    text = stringResource(R.string.more),
-                    style = MaterialTheme.typography.titleSmall,
-                )
-            }
+                iconContent = {
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = null,
+                    )
+                },
+                text = stringResource(R.string.more),
+            )
         }
     }
 }
@@ -159,21 +152,18 @@ fun PlayButton(
     playOnClick: (position: Long, mode: PlaybackMode) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Button(
+    ExpandableButton(
         onClick = { playOnClick.invoke(resume, mode) },
-        modifier = modifier,
+        iconContent = {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+            )
+        },
+        text = stringResource(title),
         contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-        )
-        Spacer(Modifier.size(8.dp))
-        Text(
-            text = stringResource(title),
-            style = MaterialTheme.typography.titleSmall,
-        )
-    }
+        modifier = modifier,
+    )
 }
 
 @Preview(widthDp = 800)
