@@ -25,10 +25,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -49,6 +47,7 @@ import com.github.damontecres.stashapp.ui.components.ItemOnClicker
 import com.github.damontecres.stashapp.ui.components.LongClicker
 import com.github.damontecres.stashapp.ui.components.Rating100
 import com.github.damontecres.stashapp.ui.components.TitleValueText
+import com.github.damontecres.stashapp.ui.components.main.MainPagerHeaderTitle
 import com.github.damontecres.stashapp.ui.components.ratingBarHeight
 import com.github.damontecres.stashapp.ui.util.ifElse
 import com.github.damontecres.stashapp.ui.util.playOnClickSound
@@ -105,7 +104,8 @@ fun SceneDetailsHeader(
                 alignment = Alignment.TopEnd,
                 modifier =
                     Modifier
-                        .fillMaxSize()
+                        .fillMaxSize(.7f)
+                        .align(Alignment.TopEnd)
                         .drawWithContent {
                             drawContent()
                             drawRect(
@@ -191,22 +191,7 @@ fun SceneDetailsHeaderInfo(
         modifier = modifier,
     ) {
         // Title
-        Text(
-            text = scene.titleOrFilename ?: "",
-            color = MaterialTheme.colorScheme.onSurface,
-            style =
-                MaterialTheme.typography.displaySmall.copy(
-                    shadow =
-                        Shadow(
-                            color = Color.DarkGray,
-                            offset = Offset(5f, 2f),
-                            blurRadius = 2f,
-                        ),
-                ),
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(startPadding),
-        )
+        MainPagerHeaderTitle(scene.titleOrFilename ?: "", Modifier.padding(startPadding))
 
         Column(
             modifier = Modifier.alpha(0.75f),
@@ -250,6 +235,7 @@ fun SceneDetailsHeaderInfo(
                     modifier =
                         Modifier
                             .padding(start = 8.dp)
+                            .fillMaxWidth(.75f)
                             .background(bgColor, shape = RoundedCornerShape(8.dp))
                             .onFocusChanged {
                                 if (it.isFocused) {
@@ -267,7 +253,7 @@ fun SceneDetailsHeaderInfo(
                 ) {
                     Text(
                         text = scene.details,
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
