@@ -19,11 +19,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.github.damontecres.stashapp.R
 import com.github.damontecres.stashapp.api.fragment.GroupData
 import com.github.damontecres.stashapp.ui.ComposeUiConfig
@@ -78,16 +76,8 @@ fun MainPageGroupDetails(
                 )
             }
             // Description
-            if (group.synopsis.isNotNullOrBlank()) {
-                Text(
-                    text = group.synopsis,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(vertical = 8.dp),
-                )
-            }
+            DetailsText(group.synopsis, Modifier.padding(vertical = 8.dp))
+
             // Key-Values
             Row(
                 modifier =

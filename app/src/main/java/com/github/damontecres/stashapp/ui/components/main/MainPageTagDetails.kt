@@ -5,13 +5,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.github.damontecres.stashapp.api.fragment.TagData
 import com.github.damontecres.stashapp.ui.ComposeUiConfig
-import com.github.damontecres.stashapp.util.isNotNullOrBlank
 
 @Composable
 fun MainPageTagDetails(
@@ -28,16 +24,7 @@ fun MainPageTagDetails(
             modifier = Modifier.alpha(0.75f),
         ) {
             // Description
-            if (tag.description.isNotNullOrBlank()) {
-                Text(
-                    text = tag.description,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(vertical = 8.dp),
-                )
-            }
+            DetailsText(tag.description, Modifier.padding(vertical = 8.dp))
         }
     }
 }

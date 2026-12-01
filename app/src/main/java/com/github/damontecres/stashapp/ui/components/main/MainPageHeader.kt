@@ -10,6 +10,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -24,6 +25,7 @@ import com.github.damontecres.stashapp.api.fragment.TagData
 import com.github.damontecres.stashapp.suppliers.FilterArgs
 import com.github.damontecres.stashapp.ui.ComposeUiConfig
 import com.github.damontecres.stashapp.ui.enableMarquee
+import com.github.damontecres.stashapp.util.isNotNullOrBlank
 
 @Composable
 fun MainPageHeader(
@@ -127,4 +129,22 @@ fun MainPagerHeaderTitle(
             ),
         maxLines = 1,
     )
+}
+
+@Composable
+fun DetailsText(
+    details: String?,
+    modifier: Modifier = Modifier,
+    maxLines: Int = 3,
+) {
+    if (details.isNotNullOrBlank()) {
+        Text(
+            text = details,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onBackground,
+            maxLines = maxLines,
+            overflow = TextOverflow.Ellipsis,
+            modifier = modifier.fillMaxWidth(.8f),
+        )
+    }
 }

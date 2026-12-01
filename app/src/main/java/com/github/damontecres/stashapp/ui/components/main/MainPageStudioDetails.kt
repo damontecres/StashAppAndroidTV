@@ -15,15 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.github.damontecres.stashapp.R
 import com.github.damontecres.stashapp.api.fragment.StudioData
 import com.github.damontecres.stashapp.ui.ComposeUiConfig
 import com.github.damontecres.stashapp.ui.components.TitleValueText
-import com.github.damontecres.stashapp.util.isNotNullOrBlank
 
 @Composable
 fun MainPageStudioDetails(
@@ -40,16 +37,8 @@ fun MainPageStudioDetails(
             modifier = Modifier.alpha(0.75f),
         ) {
             // Description
-            if (studio.details.isNotNullOrBlank()) {
-                Text(
-                    text = studio.details,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(vertical = 8.dp),
-                )
-            }
+            DetailsText(studio.details, Modifier.padding(vertical = 8.dp))
+
             // Key-Values
             Row(
                 modifier =
