@@ -365,6 +365,16 @@ fun HomePageImage(
                     .drawWithContent {
                         drawContent()
                         drawRect(
+                            brush =
+                                Brush.verticalGradient(
+                                    colorStops =
+                                        arrayOf(
+                                            0f to Color.Black.copy(alpha = .55f),
+                                            .33f to Color.Transparent,
+                                        ),
+                                ),
+                        )
+                        drawRect(
                             Brush.verticalGradient(
                                 colorStops =
                                     arrayOf(
