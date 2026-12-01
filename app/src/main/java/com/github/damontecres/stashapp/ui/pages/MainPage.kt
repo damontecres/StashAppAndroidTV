@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -85,6 +86,7 @@ import com.github.damontecres.stashapp.ui.components.LongClicker
 import com.github.damontecres.stashapp.ui.components.RowColumn
 import com.github.damontecres.stashapp.ui.components.TitleValueText
 import com.github.damontecres.stashapp.ui.components.main.MainPageHeader
+import com.github.damontecres.stashapp.ui.isDefaultUrl
 import com.github.damontecres.stashapp.ui.isPlayKeyUp
 import com.github.damontecres.stashapp.ui.tryRequestFocus
 import com.github.damontecres.stashapp.ui.util.CrossFadeFactory
@@ -269,13 +271,14 @@ fun HomePage(
             focusedItem,
             Modifier
                 .align(Alignment.TopEnd)
-                .fillMaxHeight(.85f),
+                .fillMaxHeight(.7f)
+                .fillMaxWidth(.7f),
         )
         Column(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .padding(12.dp),
+                    .padding(8.dp),
         ) {
             MainPageHeader(
                 item = focusedItem,
@@ -348,53 +351,55 @@ fun HomePageImage(
             is GalleryData -> item.paths.cover
             else -> null
         }
-    if (imageUrl.isNotNullOrBlank()) {
-        val gradientColor = MaterialTheme.colorScheme.background
-        AsyncImage(
-            model =
-                ImageRequest
-                    .Builder(LocalContext.current)
-                    .data(imageUrl)
-                    .transitionFactory(CrossFadeFactory(250.milliseconds))
-                    .build(),
-            contentDescription = null,
-            contentScale = ContentScale.Fit,
-            alignment = Alignment.TopEnd,
-            modifier =
-                modifier
-                    .drawWithContent {
-                        drawContent()
-                        drawRect(
-                            brush =
+    Box(modifier) {
+        if (imageUrl.isNotNullOrBlank()) {
+            val gradientColor = MaterialTheme.colorScheme.background
+            AsyncImage(
+                model =
+                    ImageRequest
+                        .Builder(LocalContext.current)
+                        .data(imageUrl)
+                        .transitionFactory(CrossFadeFactory(250.milliseconds))
+                        .build(),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                alignment = Alignment.TopEnd,
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .drawWithContent {
+                            drawContent()
+                            drawRect(
+                                brush =
+                                    Brush.verticalGradient(
+                                        colorStops =
+                                            arrayOf(
+                                                0f to Color.Black.copy(alpha = .55f),
+                                                .33f to Color.Transparent,
+                                            ),
+                                    ),
+                            )
+                            drawRect(
                                 Brush.verticalGradient(
                                     colorStops =
                                         arrayOf(
-                                            0f to Color.Black.copy(alpha = .55f),
-                                            .33f to Color.Transparent,
+                                            0f to Color.Transparent,
+                                            .9f to gradientColor,
                                         ),
+                                    startY = 0f,
                                 ),
-                        )
-                        drawRect(
-                            Brush.verticalGradient(
-                                colorStops =
-                                    arrayOf(
-                                        0f to Color.Transparent,
-                                        .9f to gradientColor,
-                                    ),
-                                startY = 0f,
-                            ),
-                        )
-                        drawRect(
-                            Brush.horizontalGradient(
-                                colorStops =
-                                    arrayOf(
-                                        0f to Color.Transparent,
-                                        .8f to gradientColor,
-                                    ),
-                                startX = size.width * .33f,
-                                endX = 0f,
-                            ),
-                        )
+                            )
+                            drawRect(
+                                Brush.horizontalGradient(
+                                    colorStops =
+                                        arrayOf(
+                                            0f to Color.Transparent,
+                                            .8f to gradientColor,
+                                        ),
+                                    startX = size.width * .33f,
+                                    endX = 0f,
+                                ),
+                            )
 //                                drawLine(
 //                                    color = Color.Red,
 //                                    start = Offset(x = 0f, y = size.height * .5f),
@@ -405,8 +410,26 @@ fun HomePageImage(
 //                                    start = Offset.Zero,
 //                                    end = Offset(x = size.width, y = size.height),
 //                                )
-                    },
-        )
+                        },
+            )
+        }
+        if (item is SlimSceneData) {
+            val maxHeight = 120.dp
+            val maxWidth = maxHeight * 16 / 9
+            item.studio?.image_path?.let { imageUrl ->
+                if (!imageUrl.isDefaultUrl) {
+                    AsyncImage(
+                        model = imageUrl,
+                        contentDescription = null,
+                        modifier =
+                            Modifier
+                                .padding(16.dp)
+                                .sizeIn(maxHeight = maxHeight, maxWidth = maxWidth)
+                                .align(Alignment.TopEnd),
+                    )
+                }
+            }
+        }
     }
 }
 
