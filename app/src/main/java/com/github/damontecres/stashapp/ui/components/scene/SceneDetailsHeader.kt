@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,10 +25,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -50,6 +47,7 @@ import com.github.damontecres.stashapp.ui.components.ItemOnClicker
 import com.github.damontecres.stashapp.ui.components.LongClicker
 import com.github.damontecres.stashapp.ui.components.Rating100
 import com.github.damontecres.stashapp.ui.components.TitleValueText
+import com.github.damontecres.stashapp.ui.components.main.MainPagerHeaderTitle
 import com.github.damontecres.stashapp.ui.components.ratingBarHeight
 import com.github.damontecres.stashapp.ui.util.ifElse
 import com.github.damontecres.stashapp.ui.util.playOnClickSound
@@ -106,7 +104,8 @@ fun SceneDetailsHeader(
                 alignment = Alignment.TopEnd,
                 modifier =
                     Modifier
-                        .fillMaxSize()
+                        .fillMaxSize(.7f)
+                        .align(Alignment.TopEnd)
                         .drawWithContent {
                             drawContent()
                             drawRect(
@@ -133,7 +132,7 @@ fun SceneDetailsHeader(
             )
         }
         Column(modifier = Modifier.ifElse(isTvDevice, Modifier.fillMaxWidth(0.8f))) {
-            if (isTvDevice) Spacer(modifier = Modifier.height(60.dp))
+            // if (isTvDevice) Spacer(modifier = Modifier.height(60.dp))
             SceneDetailsHeaderInfo(
                 scene = scene,
                 studio = studio,
@@ -144,7 +143,7 @@ fun SceneDetailsHeader(
                 onRatingChange = onRatingChange,
                 bringIntoViewRequester = bringIntoViewRequester,
                 removeLongClicker = removeLongClicker,
-                modifier = Modifier.padding(start = 16.dp),
+                modifier = Modifier,
                 showRatingBar = showRatingBar,
             )
             // Playback controls
@@ -185,27 +184,14 @@ fun SceneDetailsHeaderInfo(
     modifier: Modifier = Modifier,
     showRatingBar: Boolean = true,
 ) {
+    val startPadding = 16.dp
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     Column(
         modifier = modifier,
     ) {
         // Title
-        Text(
-            text = scene.titleOrFilename ?: "",
-            color = MaterialTheme.colorScheme.onSurface,
-            style =
-                MaterialTheme.typography.displayMedium.copy(
-                    shadow =
-                        Shadow(
-                            color = Color.DarkGray,
-                            offset = Offset(5f, 2f),
-                            blurRadius = 2f,
-                        ),
-                ),
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
+        MainPagerHeaderTitle(scene.titleOrFilename ?: "", Modifier.padding(startPadding))
 
         Column(
             modifier = Modifier.alpha(0.75f),
@@ -220,13 +206,13 @@ fun SceneDetailsHeaderInfo(
                     modifier =
                         Modifier
                             .height(ratingBarHeight)
-                            .padding(start = 12.dp),
+                            .padding(start = startPadding),
                 )
             }
             // Quick info
             val file = scene.files.firstOrNull()?.videoFile
             DotSeparatedRow(
-                modifier = Modifier.padding(top = 6.dp, start = 8.dp),
+                modifier = Modifier.padding(top = 8.dp, start = startPadding),
                 textStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 texts =
                     listOfNotNullOrBlank(
@@ -248,6 +234,8 @@ fun SceneDetailsHeaderInfo(
                 Box(
                     modifier =
                         Modifier
+                            .padding(start = 8.dp)
+                            .fillMaxWidth(.75f)
                             .background(bgColor, shape = RoundedCornerShape(8.dp))
                             .onFocusChanged {
                                 if (it.isFocused) {
@@ -265,7 +253,7 @@ fun SceneDetailsHeaderInfo(
                 ) {
                     Text(
                         text = scene.details,
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
@@ -277,7 +265,7 @@ fun SceneDetailsHeaderInfo(
             Row(
                 modifier =
                     Modifier
-                        .padding(top = 8.dp, start = 16.dp)
+                        .padding(top = 8.dp, start = startPadding)
                         .fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {

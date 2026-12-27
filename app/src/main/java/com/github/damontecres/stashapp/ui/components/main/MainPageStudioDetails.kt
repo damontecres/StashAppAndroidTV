@@ -1,0 +1,70 @@
+package com.github.damontecres.stashapp.ui.components.main
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.tv.material3.MaterialTheme
+import com.github.damontecres.stashapp.R
+import com.github.damontecres.stashapp.api.fragment.StudioData
+import com.github.damontecres.stashapp.ui.ComposeUiConfig
+import com.github.damontecres.stashapp.ui.components.TitleValueText
+
+@Composable
+fun MainPageStudioDetails(
+    studio: StudioData,
+    uiConfig: ComposeUiConfig,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier,
+    ) {
+        MainPagerHeaderTitle(studio.name)
+
+        Column(
+            modifier = Modifier.alpha(0.75f),
+        ) {
+            // Description
+            DetailsText(studio.details, Modifier.padding(vertical = 8.dp))
+
+            // Key-Values
+            Row(
+                modifier =
+                    Modifier
+                        .padding(top = 4.dp)
+                        .fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                if (studio.parent_studio != null) {
+                    val interactionSource = remember { MutableInteractionSource() }
+                    val isFocused = interactionSource.collectIsFocusedAsState().value
+                    val bgColor =
+                        if (isFocused) {
+                            MaterialTheme.colorScheme.secondaryContainer.copy(alpha = .75f)
+                        } else {
+                            Color.Unspecified
+                        }
+                    TitleValueText(
+                        stringResource(R.string.stashapp_parent_studio),
+                        studio.parent_studio.name,
+                        modifier =
+                            Modifier
+                                .background(bgColor, shape = RoundedCornerShape(8.dp)),
+                    )
+                }
+            }
+        }
+    }
+}
