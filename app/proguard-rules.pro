@@ -2,6 +2,11 @@
 
 -keep class com.github.damontecres.wholphin.mpv.MPVLib { *; }
 
+-keep class * extends com.github.damontecres.stashapp.api.type.StashDataFilter {
+    <init>(...);
+    <fields>;
+}
+
 -keep class * extends com.google.protobuf.GeneratedMessageLite { *; }
 -keepclassmembers class * extends com.google.protobuf.GeneratedMessageLite {
   <fields>;
