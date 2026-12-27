@@ -197,7 +197,10 @@ class StashExoPlayer private constructor() {
                     ).setRenderersFactory(
                         DefaultRenderersFactory(context)
                             .setEnableDecoderFallback(true)
-                            .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON),
+                            .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
+                            // Skipping AV1 frames before a seek target stalls some hardware
+                            // decoders (MediaTek c2.mtk.av1.decoder) when resuming playback
+                            .experimentalSetParseAv1SampleDependencies(false),
                     ).setSeekBackIncrementMs(skipBack)
                     .setSeekForwardIncrementMs(skipForward)
                     .setTrackSelector(trackSelector)
